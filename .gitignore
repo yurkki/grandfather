@@ -1,0 +1,6 @@
+# Python
+**/__pycache__/
+*.py[cod]
+
+# Полные HTML-дампы polska1926.pl — локально; в хвосте страницы был чужой Google Maps API key
+10_Горид/sources/polska1926-*.html
