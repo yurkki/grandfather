@@ -53,14 +53,35 @@ class Edge:
     rel_status: str
 
 
+ROLE_SUFFIX = re.compile(
+    r"\s*\((?:дедушка|бабушка|отец|мать|брат|сестра|сын|дочь|жена|муж|"
+    r"старшая дочь|средняя дочь|младшая дочь|отчим)[^)]*\)\s*$",
+    re.I,
+)
+
+
+def tree_display_label(row: dict[str, str]) -> str:
+    """Подпись для древа: не обрезать девичью фамилию в скобках в середине ФИО."""
+    written = (row.get("names_as_written") or "").split(";")[0].strip()
+    if written and not written.startswith("("):
+        label = written
+    else:
+        label = row["preferred_label"]
+        while True:
+            trimmed = ROLE_SUFFIX.sub("", label).strip()
+            if trimmed == label:
+                break
+            label = trimmed
+    return re.sub(r"\s+", " ", label)
+
+
 def read_persons() -> dict[str, Person]:
     out: dict[str, Person] = {}
     with (CASE_DIR / "person-register.csv").open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["candidate_status"] in EXCLUDE_STATUS:
                 continue
-            short = row["preferred_label"].split("(")[0].strip()
-            short = re.sub(r"\s+", " ", short)
+            short = tree_display_label(row)
             out[row["person_id"]] = Person(
                 pid=row["person_id"],
                 label=short,
@@ -179,62 +200,102 @@ def reachable(persons: dict[str, Person], edges: list[Edge], root: str) -> set[s
     return seen
 
 
-def assign_generations(
-    persons: dict[str, Person], edges: list[Edge], root: str, active: set[str]
-) -> None:
+def _relation_maps(
+    edges: list[Edge], active: set[str]
+) -> tuple[
+    dict[str, set[str]],
+    dict[str, set[str]],
+    dict[str, set[str]],
+]:
     parents_of: dict[str, set[str]] = defaultdict(set)
     children_of: dict[str, set[str]] = defaultdict(set)
     spouses: dict[str, set[str]] = defaultdict(set)
     for e in edges:
-        if e.rel == REL_PARENT and e.a in active and e.b in active:
+        if e.a not in active or e.b not in active:
+            continue
+        if e.rel == REL_PARENT:
             parents_of[e.b].add(e.a)
             children_of[e.a].add(e.b)
-        elif e.rel == REL_SPOUSE and e.a in active and e.b in active:
+        elif e.rel == REL_SPOUSE:
             spouses[e.a].add(e.b)
             spouses[e.b].add(e.a)
+    return parents_of, children_of, spouses
+
+
+def assign_generations(
+    persons: dict[str, Person], edges: list[Edge], root: str, active: set[str]
+) -> None:
+    """Поколение 0 сверху — самые дальние предки; вниз идут потомки."""
+    parents_of, children_of, spouses = _relation_maps(edges, active)
 
     gens: dict[str, int] = {root: 0}
-    for _ in range(len(active) + 5):
+    queue = [root]
+    while queue:
+        pid = queue.pop(0)
+        g = gens[pid]
+        for p in sorted(parents_of[pid]):
+            if p not in gens:
+                gens[p] = g - 1
+                queue.append(p)
+        for c in sorted(children_of[pid]):
+            if c not in gens:
+                gens[c] = g + 1
+                queue.append(c)
+
+    for _ in range(len(active) + 3):
         changed = False
         for pid in active:
-            g = gens.get(pid, 0)
-            for p in parents_of[pid]:
-                ng = g - 1
-                if gens.get(p, ng) > ng:
-                    gens[p] = ng
-                    changed = True
-            for c in children_of[pid]:
-                ng = g + 1
-                if gens.get(c, ng) < ng:
-                    gens[c] = ng
-                    changed = True
+            if pid not in gens:
+                continue
             for s in spouses[pid]:
-                if s in gens and gens[s] != g:
-                    mid = min(g, gens[s])
-                    if gens.get(pid, mid) != mid:
-                        gens[pid] = mid
+                if s not in gens:
+                    gens[s] = gens[pid]
+                    changed = True
+                elif gens[s] != gens[pid]:
+                    m = min(gens[s], gens[pid])
+                    if gens[s] != m:
+                        gens[s] = m
                         changed = True
-                    if gens.get(s, mid) != mid:
-                        gens[s] = mid
+                    if gens[pid] != m:
+                        gens[pid] = m
                         changed = True
+        for e in edges:
+            if e.rel != REL_PARENT or e.a not in active or e.b not in active:
+                continue
+            if e.a not in gens:
+                gens[e.a] = gens.get(e.b, 0) - 1
+                changed = True
+            if e.b not in gens:
+                gens[e.b] = gens[e.a] + 1
+                changed = True
+            elif gens[e.a] >= gens[e.b]:
+                gens[e.a] = gens[e.b] - 1
+                changed = True
         if not changed:
             break
+
+    if not gens:
+        return
+    fallback = max(gens.values()) + 1
     for pid in active:
-        persons[pid].gen = gens.get(pid, 0)
+        if pid not in gens:
+            gens[pid] = fallback
+            fallback += 1
+
+    min_g = min(gens[p] for p in active)
+    for pid in active:
+        persons[pid].gen = gens[pid] - min_g
 
 
-def years_line(p: Person) -> str:
-    b = re.sub(r"\s*\(.*", "", p.birth).strip() if p.birth else ""
-    d = re.sub(r"\s*\(.*", "", p.death).strip() if p.death else ""
-    if p.living == "living":
-        d = d or "жив"
-    if b and d:
-        return f"{b} – {d}"
-    if b:
-        return f"р. {b}"
-    if d:
-        return f"† {d}"
-    return ""
+def birth_line(p: Person) -> str:
+    """Только дата/год рождения для подписи на древе; без «жив», смерти и «р.»."""
+    raw = (p.birth or "").strip()
+    if not raw or re.search(r"год не указан", raw, re.I):
+        return ""
+    core = re.sub(r"\s*\(.*", "", raw).strip()
+    if not re.search(r"\d{4}", core):
+        return ""
+    return core
 
 
 def card_class(p: Person) -> str:
@@ -251,60 +312,82 @@ def rel_line_style(e: Edge) -> str:
     return "solid"
 
 
-def _order_with_spouses(
-    pids: list[str], spouses: dict[str, set[str]]
-) -> list[str]:
-    pool = set(pids)
-    ordered: list[str] = []
-    for pid in sorted(pids, key=lambda x: x):
-        if pid not in pool:
-            continue
-        ordered.append(pid)
-        pool.remove(pid)
-        for sp in sorted(spouses.get(pid, ())):
-            if sp in pool:
-                ordered.append(sp)
-                pool.remove(sp)
-    return ordered
+def _birth_sort_key(p: Person) -> tuple[int, str]:
+    b = birth_line(p)
+    m = re.search(r"(\d{4})", b or "")
+    year = int(m.group(1)) if m else 9999
+    return year, p.label
+
+
+def _snap_row_positions(
+    order: list[str], desired: dict[str, float], box_w: float, gap_x: float
+) -> dict[str, float]:
+    """Развинуть карточки в ряду без наложений, сохраняя порядок."""
+    xs: dict[str, float] = {}
+    cursor = 0.0
+    for pid in order:
+        x = desired.get(pid, cursor)
+        if xs:
+            x = max(x, cursor)
+        xs[pid] = x
+        cursor = x + box_w + gap_x
+    return xs
 
 
 def layout_boxes(
     persons: dict[str, Person], active: set[str], edges: list[Edge]
 ) -> dict[str, tuple[float, float]]:
-    spouses: dict[str, set[str]] = defaultdict(set)
-    for e in edges:
-        if e.rel == REL_SPOUSE:
-            spouses[e.a].add(e.b)
-            spouses[e.b].add(e.a)
+    parents_of, children_of, spouses = _relation_maps(edges, active)
 
     by_gen: dict[int, list[str]] = defaultdict(list)
     for pid in active:
         by_gen[persons[pid].gen].append(pid)
 
-    box_w, box_h, gap_x, gap_y, subrow_dy = 188.0, 68.0, 16.0, 48.0, 76.0
+    box_w, box_h, gap_x, gap_y = 188.0, 68.0, 20.0, 52.0
     pos: dict[str, tuple[float, float]] = {}
     gens_sorted = sorted(by_gen.keys())
-    row_units: list[tuple[int, list[list[str]]]] = []
-    max_cols = 1
-    for g in gens_sorted:
-        ordered = _order_with_spouses(by_gen[g], spouses)
-        chunks = [
-            ordered[i : i + MAX_ROW_WIDTH]
-            for i in range(0, len(ordered), MAX_ROW_WIDTH)
-        ]
-        row_units.append((g, chunks))
-        max_cols = max(max_cols, max(len(c) for c in chunks))
 
-    total_w = max_cols * box_w + (max_cols - 1) * gap_x
-    y_cursor = 0.0
-    for _g, chunks in row_units:
-        for chunk in chunks:
-            row_w = len(chunk) * box_w + (len(chunk) - 1) * gap_x
-            x0 = (total_w - row_w) / 2
-            for i, pid in enumerate(chunk):
-                pos[pid] = (x0 + i * (box_w + gap_x), y_cursor)
-            y_cursor += box_h + 8.0
-        y_cursor += gap_y - 8.0
+    for g in gens_sorted:
+        pids = by_gen[g]
+        desired: dict[str, float] = {}
+        orphans: list[str] = []
+
+        for pid in pids:
+            pars = [p for p in parents_of[pid] if p in pos]
+            if pars:
+                cx = sum(pos[p][0] + box_w / 2 for p in pars) / len(pars)
+                desired[pid] = cx - box_w / 2
+            else:
+                orphans.append(pid)
+
+        orphans.sort(key=lambda x: _birth_sort_key(persons[x]))
+        cursor = 0.0
+        for pid in orphans:
+            if pid not in desired:
+                desired[pid] = cursor
+                cursor += box_w + gap_x
+
+        order = sorted(pids, key=lambda x: (desired.get(x, 0.0), _birth_sort_key(persons[x])))
+        xs = _snap_row_positions(order, desired, box_w, gap_x)
+
+        y = g * (box_h + gap_y)
+        for pid in order:
+            pos[pid] = (xs[pid], y)
+
+        # супруги рядом
+        for pid in list(order):
+            for sp in sorted(spouses.get(pid, ())):
+                if sp not in by_gen[g] or sp not in pos:
+                    continue
+                if abs(pos[sp][0] - pos[pid][0]) > box_w + gap_x + 1:
+                    shift = pos[pid][0] + box_w + gap_x - pos[sp][0]
+                    pos[sp] = (pos[sp][0] + shift, pos[sp][1])
+
+    min_x = min(x for x, _ in pos.values()) if pos else 0.0
+    if min_x < 0:
+        for pid in pos:
+            x, y = pos[pid]
+            pos[pid] = (x - min_x, y)
     return pos
 
 
@@ -368,24 +451,14 @@ def build_svg(
         lines.append(f'<rect class="box {cls}" x="{x:.1f}" y="{y:.1f}" '
                      f'width="{box_w}" height="{box_h}" rx="4"/>')
         name = p.label
-        if len(name) > 26:
-            name = name[:24] + "…"
+        if len(name) > 34:
+            name = name[:32] + "…"
         lines.append(f'<text class="lbl" x="{x + 10:.1f}" y="{y + 22:.1f}">{svg_escape(name)}</text>')
-        yrs = years_line(p)
-        if yrs:
+        bdate = birth_line(p)
+        if bdate:
             lines.append(
-                f'<text class="sub" x="{x + 10:.1f}" y="{y + 40:.1f}">{svg_escape(yrs)}</text>'
+                f'<text class="sub" x="{x + 10:.1f}" y="{y + 40:.1f}">{svg_escape(bdate)}</text>'
             )
-        st = p.status
-        if st == "гипотеза":
-            st_txt = "гипотеза"
-        elif p.living == "living":
-            st_txt = "семья"
-        else:
-            st_txt = "single-source"
-        lines.append(
-            f'<text class="sub" x="{x + 10:.1f}" y="{y + 56:.1f}">{svg_escape(st_txt)} · {pid}</text>'
-        )
 
     lines.append("</svg>")
     return "\n".join(lines)
@@ -399,10 +472,10 @@ def build_mermaid(persons: dict[str, Person], edges: list[Edge], active: set[str
     lines = ["flowchart TB"]
     for pid in sorted(active, key=lambda x: persons[x].gen):
         p = persons[pid]
-        yrs = years_line(p)
+        bdate = birth_line(p)
         node_lbl = p.label.replace('"', "'")
-        if yrs:
-            node_lbl += f"<br/><small>{yrs}</small>"
+        if bdate:
+            node_lbl += f"<br/><small>{bdate}</small>"
         cls = ""
         if p.pid == SUBJECT_ID:
             cls = ":::subject"
