@@ -1,0 +1,3 @@
+relationship_id,person_a_id,relationship_type,person_b_id,biological_legal_household,claim_ids,supporting_artifact_ids,contradicting_artifact_ids,independence_groups,status,confidence,rationale
+R-0001,P-0002,parent-of,P-0001,biological,C-0001,A-0001,,G-FAMILY,single-source,,Семья назвала мать: Фелиция. Фамилия матери неизвестна
+R-0002,P-0003,parent-of,P-0001,unknown,C-0002,A-0001,,G-FAMILY,hypothesis,,Только отчество Брониславовна

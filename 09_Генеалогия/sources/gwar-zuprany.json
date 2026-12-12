@@ -1,0 +1,29 @@
+{
+  "source": "gwar",
+  "query": {
+    "last_name": "Щербинский",
+    "birth_place": "Жупраны"
+  },
+  "entities": [
+    "chelovek_donesenie",
+    "chelovek_gospital",
+    "chelovek_nagrazhdenie",
+    "chelovek_plen"
+  ],
+  "fingerprint": "3f78868317885d9651feafb5a164e499e588e9a14813f40f4eaecba998909bd2",
+  "total": 0,
+  "hits": [],
+  "next_offset": 0,
+  "started_at": "2026-11-21T17:57:40+00:00",
+  "captured_at": "2026-11-21T17:57:41+00:00",
+  "coverage": {
+    "complete": true,
+    "retrieved_records": 0,
+    "reported_total": 0,
+    "limit": 1000,
+    "reason": "",
+    "scope": "returned-source-records-not-population-census"
+  },
+  "updated_at": "2026-11-21T17:57:41+00:00",
+  "blocked": null
+}

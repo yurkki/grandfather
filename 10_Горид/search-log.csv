@@ -1,0 +1,7 @@
+search_id,timestamp,target_person_ids,research_goal,query,language_locale,source_or_domain,filters,result_status,artifact_ids,blocker,captcha_attempts,next_step
+S-0001,2026-11-21T18:15:00+00:00,P-0001,написание фамилии и место,Horyd Żuprany OR Oszmiana OR Goryd,pl,web,,found,A-0005,,0,открыть список
+S-0002,2026-11-21T18:16:00+00:00,P-0001,индекс приходов,Geneteka getAct.php search_lastname=Horyd exac=1 w=22br,pl,geneteka.genealodzy.pl,"Białoruś, exact surname",not-applied,,Сервер вернул нефильтрованную выдачу,0,"повторить, когда фильтр снова применяется"
+S-0003,2026-11-21T18:25:00+00:00,P-0004,школьные листы 1926,site:polska1926.pl Horyd,pl,polska1926.pl,powiat oszmiański,found,A-0002;A-0003;A-0004,,0,прочитать сканы
+S-0004,2026-11-21T18:40:00+00:00,P-0001,метрики и переписи,"форма Жніва, фамилия Горид / Horyd",ru,db.zhnivo.com,,not-run,,Поиск через форму в этот заход не выполнен,0,один поиск: Горид|Горыд|Horyd и повет Ошмяны
+S-0005,2026-11-21T18:20:00+00:00,,шляхетский список и осадники,Horyd на oszmianszczyzna.pl,pl,oszmianszczyzna.pl,,found,A-0005;A-0006,,0,
+S-0006,2026-11-21T18:22:00+00:00,,чужие Гориды Варшавы,Władysław Horyd; Zygmunt Horyd,pl,pl.wikipedia.org,,excluded-other-family,,"Родились в Варшаве в 1892 и 1896, родители Леон и Карль",0,не сливать

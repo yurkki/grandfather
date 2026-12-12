@@ -1,0 +1,59 @@
+# Заполняйте из запроса и находок; неизвестные поля не требуют отдельного вопроса пользователю.
+case_id: "11_Островские"
+created_at: "2026-11-21T19:30:27+00:00"
+research_question: "Род Янины Станиславовны Щербинской, урождённой Островской, из Шумилишек Ошмянского района"
+subject_label: "Янина Станиславовна Островская"
+requested_output_language: "ru"
+
+scope:
+  target_relationship: "жена дедушки и её род по месту Шумилишки"
+  time_range: "около 1744–2011; именной поиск в основном XIX–XX вв."
+  geographic_scope: ["Шумилишки", "Ошмянский район", "приход Żuprany", "гмина Soły"]
+  allowed_sources: []
+  prohibited_sources: []
+  paid_sources_allowed: false
+  third_party_upload_allowed: false
+  contact_with_people_or_archives_allowed: false
+
+user_authorization:
+  relation_to_subjects: "внук; исследование для семейного древа"
+  living_person_consent_or_basis: "Янина умерла в 2011 по семейному сообщению. Живых дочерей не искать. Дедушка в это дело не разыскивается."
+  notes: "Отдельное дело от 09_Генеалогия. Исходные годы и девичья фамилия уже записаны там."
+
+subjects:
+  - person_id: "P-0001"
+    label: "Янина Станиславовна Островская"
+    living_status: "deceased"
+    names_as_provided: ["Щербинская (Островская) Янина Станиславовна"]
+    estimated_birth: "1940"
+    estimated_death: "2011"
+    places_as_provided: ["род в Шумилишках Ошмянского района"]
+    known_relatives: ["муж — Антон Витольдович Щербинский", "отец по отчеству — Станислав"]
+    occupation_or_status: []
+    confession_or_community_as_recorded: []
+    notes: "День рождения, место её собственного рождения, мать, братья и сёстры и могила семьёй не названы."
+
+prior_family_research:
+  asked: true
+  researchers: []
+  family_pages: []
+  holders_of_materials: ["семья; свидетельства о рождении, браке и смерти Янины в деле не описаны"]
+  notes: "Годы, девичья фамилия и брак уже были в 09_Генеалогия. 2026-11-21 названо место рода. Повторно полный список документов не запрашивался."
+
+input_materials:
+  - "сообщение в чате 2026-11-21: род в Шумилишках Ошмянского района"
+  - "09_Генеалогия: P-0010, C-0009, A-0008"
+
+privacy:
+  redact_living_people_in_shared_report: true
+  exclude_current_contacts_and_addresses: true
+  sensitive_topics: []
+
+known_constraints:
+  - "Платные источники не разрешены."
+  - "Живых дочерей и дедушку не искать."
+
+working_hypotheses:
+  - "Шумилишки — Великие и/или Малые Шумилишки Жупранского сельсовета."
+  - "Католические акты рода, если семья была католической, лежат в книгах прихода Жупраны."
+  - "Иосиф Францевич Островский 1910 года из Б. Шумилишек — однофамилец в той же деревне, не отец Янины."

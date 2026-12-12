@@ -1,0 +1,19 @@
+Geneteka, parafia Żuprany, выборка 2026-11-21.
+Браки (rid 3352), фамилия Szczerbiński, recordsTotal 6, получены все 6.
+1801 nr 5 Jan Szczerbiński + Marianna Sinicka, Pietrule, 03.02.1801, LVIA
+1803 nr 2 Andrzej Szczerbiński + Katarzyna Jakiel, Gudzienięta, 11.01.1803, LVIA
+1803 nr 41 Jan Szczerbiński + Marcjana Jakiel, Ciechany, 15.11.1803, LVIA
+1847 nr 14 Jerzy Szczerbiński (Andrzej, Katarzyna Jakiel) + Franciszka Żabińska (Kazimierz, Aniela Kieda), Jabrowicze, 20.07.1847, pracowici, żołnierz odstawny, LVIA
+1848 nr 4 Jerzy Szczerbiński (Jerzy, Rozalia Rodziewicz) + Karolina Piasecka (Antoni, Marcela Kozłowska), 25.01.1848, pracowici, NIAB Grodno sygn. 920-1/14
+1868 nr 12 Wincenty Szczerbiński (Jerzy, Rozalia Rodziewicz) + Wiktoria Kłujsza (Jerzy, Marianna Szczasna), 28.04.1868, włościanie, NIAB Grodno
+
+Крещения, нужные для этой пары:
+1819 Karolina Piasecka, ojciec Antoni, matka Marcjana Kłowsowska, karta 80, LVIA
+1825 Jerzy Szczerbiński, ojciec Jerzy, matka Rozalia Rodziewicz, karta 85, LVIA
+1830 Wincenty Szczerbiński, ojciec Jerzy, matka Rozalia Rodziewicz, karta 84, LVIA
+1832 Kajetan Szczerbiński, ojciec Jerzy, matka Rozalia Rodziewicz, karta 118v, LVIA
+1856 nr 41 Antoni Szczerbiński, ojciec Jerzy, matka Karolina Piasecka, 04.06.1856, LVIA
+
+Смерти фамилии в индексе до 1875: Adam 1802 (0,5 года), Michał 1811 (4 года), Antoni nr 38, 01.12.1846, 12 лет, сын Jerzego и Rozalii Rodziewicz.
+Смерти по имени Jerzy Szczerbiński и Karolina Szczerbińska в выданных строках нет.
+Сканы не открывались.

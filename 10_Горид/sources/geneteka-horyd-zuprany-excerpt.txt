@@ -1,0 +1,6 @@
+Выписка, прочитанная 2026-11-21 в файле 09_Генеалогия/sources/geneteka-jerzy-rest.txt.
+Позже этот файл в папке дела уже не открывался. Живой поиск Geneteka в тот же день
+фамилию не применял: выдача была без фильтра. Строки ниже повторно по живому индексу не сверены.
+
+1847 | 119 | Józef | Piasecki | Bartłomiej | Karolina | Horyd | Żuprany || Uwagi: pracowity Data urodzenia: 22.12.1837 r. ; Miejsce przechowywania ksiąg: Narodowe Archiwum Historyczne Białorusi w Grodnie ; Indeks dodał: Pietkiewicz_Monika
+1854 | 44 | Bartłomiej | Piasecki | Bartłomiej | Karolina | Goryd Horyd? | Żuprany || Uwagi: Sygn. 920-1/19, pracowici ; Miejsce przechowywania ksiąg: Narodowe Archiwum Historyczne Białorusi w Grodnie ; Indeks dodał: helensaw

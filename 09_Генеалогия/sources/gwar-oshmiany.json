@@ -1,0 +1,29 @@
+{
+  "source": "gwar",
+  "query": {
+    "last_name": "Щербинский",
+    "birth_place": "Ошмяны"
+  },
+  "entities": [
+    "chelovek_donesenie",
+    "chelovek_gospital",
+    "chelovek_nagrazhdenie",
+    "chelovek_plen"
+  ],
+  "fingerprint": "fe7361a17e6e9927fad716f6b87214f445aa7900bcb7cd40b226cb7831a8f50c",
+  "total": 0,
+  "hits": [],
+  "next_offset": 0,
+  "started_at": "2026-11-21T17:57:20+00:00",
+  "captured_at": "2026-11-21T17:57:22+00:00",
+  "coverage": {
+    "complete": true,
+    "retrieved_records": 0,
+    "reported_total": 0,
+    "limit": 1000,
+    "reason": "",
+    "scope": "returned-source-records-not-population-census"
+  },
+  "updated_at": "2026-11-21T17:57:22+00:00",
+  "blocked": null
+}

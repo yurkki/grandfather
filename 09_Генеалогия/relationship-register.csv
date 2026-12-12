@@ -1,0 +1,84 @@
+relationship_id,person_a_id,relationship_type,person_b_id,biological_legal_household,claim_ids,supporting_artifact_ids,contradicting_artifact_ids,independence_groups,status,confidence,rationale
+R-0001,P-0002,parent-of,P-0001,biological,C-0002;C-0016,A-0001;A-0012,,G-FAMILY,single-source,,Семья прямо называет Витольда отцом; отчество согласуется
+R-0002,P-0001,spouse-of,P-0010,legal,C-0009,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0003,P-0001,parent-of,P-0012,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0004,P-0001,parent-of,P-0013,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0005,P-0001,parent-of,P-0014,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0006,P-0010,parent-of,P-0012,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0007,P-0010,parent-of,P-0013,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0008,P-0010,parent-of,P-0014,biological,C-0010,A-0008,,G-FAMILY,single-source,,Семейное сообщение
+R-0009,P-0011,parent-of,P-0010,unknown,C-0009,A-0008,,G-FAMILY,hypothesis,,Только по отчеству и девичьей фамилии
+R-0010,P-0006,sibling-of,P-0001,biological,C-0013,A-0015,,G-FAMILY,single-source,,Семья 2026-11-21 подтвердила: брат. Оговорка «вроде как» снята
+R-0011,P-0015,parent-of,P-0001,biological,C-0016,A-0012,,G-FAMILY,single-source,,Семейное сообщение
+R-0012,P-0002,spouse-of,P-0015,legal,C-0016,A-0012,,G-FAMILY,single-source,,Семейное сообщение
+R-0013,P-0002,parent-of,P-0021,biological,C-0017,A-0012,,G-FAMILY,single-source,,Семейное сообщение + отчество
+R-0014,P-0015,parent-of,P-0021,biological,C-0017,A-0012,,G-FAMILY,single-source,,Семейное сообщение
+R-0015,P-0021,sibling-of,P-0001,biological,C-0017,A-0012,,G-FAMILY,single-source,,Семейное сообщение
+R-0016,P-0021,spouse-of,P-0022,legal,C-0017,A-0012,,G-FAMILY,single-source,,Семейное сообщение
+R-0017,P-0023,parent-of,P-0002,unknown,C-0051,A-0013,,G-FAMILY,single-source,,Антон семьи и Антоний 1856 — один человек по решению 2026-11-21. Метрика Витольда не смотрена
+R-0018,P-0024,parent-of,P-0002,unknown,C-0019,A-0013,,G-FAMILY,single-source,,Пелагея семьи и Pelagia из индекса — один человек по решению 2026-11-21. Метрика Витольда не смотрена
+R-0019,P-0018,parent-of,P-0002,biological,C-0022,A-0015,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Витольда
+R-0020,P-0016,parent-of,P-0002,biological,C-0022,A-0015,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Витольда
+R-0021,P-0018,parent-of,P-0020,biological,C-0022,A-0015,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Адама
+R-0022,P-0016,parent-of,P-0020,biological,C-0022,A-0015,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Адама
+R-0023,P-0018,spouse-of,P-0016,legal,C-0022,A-0015,,G-FAMILY,single-source,,Семья называет их дедом и бабушкой и родителями одних и тех же детей
+R-0024,P-0002,sibling-of,P-0020,biological,C-0022,A-0015,,G-FAMILY,single-source,,Оба — дети Антона и Пелагеи
+R-0025,P-0002,parent-of,P-0006,biological,C-0026,A-0016,,G-FAMILY,single-source,,Семья 2026-11-21: сын обоих; отчество Витольдович
+R-0026,P-0015,parent-of,P-0006,biological,C-0026,A-0016,,G-FAMILY,single-source,,"Семья 2026-11-21: сын и Витольда, и Владиславы"
+R-0027,P-0006,sibling-of,P-0021,biological,C-0013;C-0017,A-0015;A-0012,,G-FAMILY,single-source,,Оба названы братьями P-0001
+R-0028,P-0025,parent-of,P-0015,biological,C-0027,A-0016,,G-FAMILY,single-source,,Семья назвала мать Владиславы: Фелиция
+R-0029,P-0026,parent-of,P-0015,unknown,C-0027,A-0016,,G-FAMILY,hypothesis,,Только из отчества Брониславовна
+R-0030,P-0019,cousin-of,P-0001,unknown,C-0030,A-0016,,G-FAMILY,single-source,,Чтение фразы «Анна и Станислав Орловский — двоюродный брат»: мужской род относится к Станиславу. Линия не названа
+R-0031,P-0018,parent-of,P-0027,biological,C-0031,A-0017,,G-FAMILY,single-source,,Антон — отец Юзефа. Крещение 13.11.1885 соединено с этим Юзефом
+R-0032,P-0016,parent-of,P-0027,biological,C-0031,A-0017,,G-FAMILY,single-source,,"Пелагея — мать Юзефа. В акте имя матери пустое, фамилия Gawrulkiewicz"
+R-0033,P-0018,parent-of,P-0028,biological,C-0031,A-0017,,G-FAMILY,single-source,,Антон — отец Томаша. Крещение 12.03.1883 соединено с этим Томашем
+R-0034,P-0016,parent-of,P-0028,biological,C-0031,A-0017,,G-FAMILY,single-source,,Пелагея — мать Томаша. В акте она названа Pelagia Gawrulkiewicz
+R-0035,P-0018,parent-of,P-0029,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Марии
+R-0036,P-0016,parent-of,P-0029,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Марии
+R-0037,P-0018,parent-of,P-0017,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Анны
+R-0038,P-0016,parent-of,P-0017,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Анны
+R-0039,P-0018,parent-of,P-0030,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Леонории
+R-0040,P-0016,parent-of,P-0030,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Леонории
+R-0041,P-0018,parent-of,P-0031,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Антон — отец Ольги
+R-0042,P-0016,parent-of,P-0031,biological,C-0031,A-0017,,G-FAMILY,single-source,,Семья 2026-11-21: Пелагея — мать Ольги
+R-0043,P-0027,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Юзеф — один из восьми детей Антона и Пелагеи
+R-0044,P-0028,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Томаш — один из восьми детей Антона и Пелагеи
+R-0045,P-0029,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Мария — один из восьми детей Антона и Пелагеи
+R-0046,P-0017,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Анна — один из восьми детей Антона и Пелагеи
+R-0047,P-0030,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Леонория — один из восьми детей Антона и Пелагеи
+R-0048,P-0031,sibling-of,P-0002,biological,C-0031,A-0017,,G-FAMILY,single-source,,Ольга — один из восьми детей Антона и Пелагеи
+R-0049,P-0032,spouse-of,P-0015,legal,C-0032,A-0018,,G-FAMILY,single-source,,Второй брак Владиславы после смерти Витольда
+R-0050,P-0015,parent-of,P-0033,biological,C-0032,A-0018,,G-FAMILY,single-source,,Мать Леонида
+R-0051,P-0032,parent-of,P-0033,biological,C-0032;C-0037,A-0018;A-0022,,G-FAMILY,single-source,,Отец Леонида — Антон Дулько
+R-0052,P-0033,sibling-of,P-0001,half,C-0032,A-0018,,G-FAMILY,single-source,,Единоутробный брат: общая мать Владислава; отец не Витольд
+R-0053,P-0033,sibling-of,P-0021,half,C-0032,A-0018,,G-FAMILY,single-source,,Единоутробный брат Богдана
+R-0054,P-0033,sibling-of,P-0006,half,C-0032,A-0018,,G-FAMILY,single-source,,Единоутробный брат Рышарда
+R-0055,P-0006,parent-of,P-0034,biological,C-0035,A-0021,,G-FAMILY,single-source,,Семья: Ева — дочь Рышарда
+R-0056,P-0006,parent-of,P-0035,biological,C-0035,A-0021,,G-FAMILY,single-source,,Семья: Веслав — сын Рышарда
+R-0057,P-0034,sibling-of,P-0035,biological,C-0035,A-0021,,G-FAMILY,single-source,,Оба названы детьми Рышарда
+R-0058,P-0021,parent-of,P-0036,biological,C-0038,A-0023,,G-FAMILY,single-source,,Иван — сын Богдана
+R-0059,P-0021,parent-of,P-0037,biological,C-0038,A-0023,,G-FAMILY,single-source,,Рома — сын Богдана; имя как сказано
+R-0060,P-0021,parent-of,P-0038,biological,C-0038,A-0023,,G-FAMILY,single-source,,Галина — дочь Богдана
+R-0061,P-0021,parent-of,P-0039,biological,C-0038;C-0039,A-0023;A-0024,,G-FAMILY,single-source,,Геня — дочь Богдана
+R-0062,P-0022,parent-of,P-0036,biological,C-0040,A-0025,,G-FAMILY,single-source,,Станислава — мать Ивана
+R-0063,P-0022,parent-of,P-0037,biological,C-0040,A-0025,,G-FAMILY,single-source,,Станислава — мать Ромы
+R-0064,P-0022,parent-of,P-0038,biological,C-0040,A-0025,,G-FAMILY,single-source,,Станислава — мать Галины
+R-0065,P-0022,parent-of,P-0039,biological,C-0040,A-0025,,G-FAMILY,single-source,,Станислава — мать Гени
+R-0066,P-0042,parent-of,P-0040,unknown,C-0043,A-0028,,G-GENETEKA,single-source,,Отец назван в браке 25.01.1848
+R-0067,P-0043,parent-of,P-0040,unknown,C-0043,A-0028,,G-GENETEKA,single-source,,Мать названа в браке 25.01.1848
+R-0068,P-0047,parent-of,P-0041,unknown,C-0043,A-0028,,G-GENETEKA,single-source,,Отец назван в браке дочери
+R-0069,P-0048,parent-of,P-0041,unknown,C-0043,A-0028,,G-GENETEKA,single-source,,Мать названа в браке дочери
+R-0070,P-0040,spouse-of,P-0041,legal,C-0043,A-0028,,G-GENETEKA,single-source,,"Брак 25.01.1848, акт 4"
+R-0071,P-0042,parent-of,P-0044,unknown,C-0044,A-0028,,G-GENETEKA,single-source,,Крещение 1825
+R-0072,P-0043,parent-of,P-0044,unknown,C-0044,A-0028,,G-GENETEKA,single-source,,Крещение 1825
+R-0073,P-0042,parent-of,P-0045,unknown,,A-0028,,G-GENETEKA,single-source,,Те же родители в крещении 1830 и в браке 28.04.1868
+R-0074,P-0043,parent-of,P-0045,unknown,,A-0028,,G-GENETEKA,single-source,,Те же родители в крещении 1830 и в браке 28.04.1868
+R-0075,P-0042,parent-of,P-0008,unknown,,A-0028,,G-GENETEKA,single-source,,Смерть 01.12.1846 называет родителей. Это не Антоний 1856 года
+R-0076,P-0043,parent-of,P-0008,unknown,,A-0028,,G-GENETEKA,single-source,,Смерть 01.12.1846 называет родителей
+R-0077,P-0040,parent-of,P-0023,unknown,C-0047,A-0027;A-0028,,G-GENETEKA,single-source,,Пара брака 25.01.1848 — родители в крещении 04.06.1856. Семья зафиксировала
+R-0078,P-0041,parent-of,P-0023,unknown,C-0047,A-0027;A-0028,,G-GENETEKA,single-source,,Пара брака 25.01.1848 — родители в крещении 04.06.1856. Семья зафиксировала
+R-0079,P-0040,parent-of,P-0018,unknown,C-0051,A-0027;A-0032,,G-GENETEKA;G-FAMILY,single-source,,Отец Антона по зафиксированному тождеству с крещением 1856
+R-0080,P-0041,parent-of,P-0018,unknown,C-0051,A-0027;A-0032,,G-GENETEKA;G-FAMILY,single-source,,Мать Антона по зафиксированному тождеству с крещением 1856
+R-0081,P-0018,same-person,P-0023,unknown,C-0051,A-0032,,G-FAMILY,single-source,,Семья 2026-11-21 зафиксировала одного человека
+R-0082,P-0040,same-person,P-0044,unknown,C-0044,A-0028,,G-GENETEKA,single-source,,Единственный Jerzy с этими родителями в выданных строках индекса
+R-0083,P-0016,same-person,P-0024,unknown,C-0019,A-0033,,G-FAMILY,single-source,,Семья 2026-11-21 зафиксировала одну Пелагею. Ипполит к ней в семью не приписан
